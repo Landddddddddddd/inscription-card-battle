@@ -6,7 +6,8 @@ import {
   optionsFor, livingUnits,
 } from './public/js/engine.js';
 
-const PORT = process.env.PORT ? Number(process.env.PORT) : 8090;
+// 端口与 server.js 默认值（8080）保持一致，可用 PORT 环境变量覆盖（2026-11-29 修正：原默认 8090 与 server 不一致，导致裸跑必 SMOKE-FAIL）
+const PORT = process.env.PORT ? Number(process.env.PORT) : 8080;
 const URL = `ws://localhost:${PORT}`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
