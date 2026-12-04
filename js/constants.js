@@ -1216,6 +1216,41 @@ export const CARDS = {
   // [daily 2026-11-29] 蓝鹦（0 费 单蓝石 2/3 回复，魔石阵营蓝系续航挡位，需场上已有蓝魔石；贴线 mox 0 费 atk1-3/hp1-3、配 1 个印记——低攻换回复避免进攻性超模）
   sapphire_parrot: { name: '蓝鹦', atk: 2, hp: 3, cost: 0, costType: 'gem', gemCost: ['blue'], sigils: ['regen'], bloodValue: 1, color: '#2a6a9a', glyph: '鹦' },
 
+  // [daily 2026-12-01] 崖羚（2 费 3/2 断尾，血肉阵营中位偏下位——blood 52.7% 偏强，取费2 atk3/hp2 下限 + 1 印记，不加剧强势）
+  cliff_antelope: { name: '崖羚', atk: 3, hp: 2, cost: 2, costType: 'blood', sigils: ['loose_tail'], bloodValue: 2, color: '#8a7a5a', glyph: '崖' },
+  // [daily 2026-12-01] 瘠骨卫（2 费 2/3 回复，骸骨阵营均值偏上位——bone 47.2% 偏弱，按「弱阵营给均值偏上」在费2 atk1-2/hp1-3 上沿给 2/3 + 续航）
+  lean_bone_guard: { name: '瘠骨卫', atk: 2, hp: 3, cost: 2, costType: 'bone', sigils: ['regen'], bloodValue: 1, color: '#9a9a8a', glyph: '瘠' },
+  // [daily 2026-12-01] 弧戈机（2 费 3/3 尖刺，能量阵营中位偏上位——energy 50.0% 中性，取费2 atk3/hp1-3 上限并配反伤印记）
+  arc_glaive: { name: '弧戈机', atk: 3, hp: 3, cost: 2, costType: 'energy', sigils: ['sharp_quills'], bloodValue: 1, color: '#4a6a9a', glyph: '戈' },
+
+  // [daily 2026-12-02] 卜骨师（3 费 1/3 毒触，骸骨阵营远程消耗位——bone 偏弱，费3 atk1-2/hp2-4 取 1/3 + 毒触）
+  bone_seer: { name: '卜骨师', atk: 1, hp: 3, cost: 3, costType: 'bone', sigils: ['poison_touch'], bloodValue: 1, color: '#8a8a9a', glyph: '卜' },
+  // [daily 2026-12-02] 钢罴机（4 费 4/4 厚甲，能量阵营顶费墙——energy 中性，取费4 atk4-5/hp4 下限 + 厚甲）
+  steel_bear_mech: { name: '钢罴机', atk: 4, hp: 4, cost: 4, costType: 'energy', sigils: ['armored'], bloodValue: 1, color: '#5a6a7a', glyph: '罴' },
+  // [daily 2026-12-02] 蝣翼灵（0 费 单绿石 1/3 飞行，魔石阵营绿系低攻空中位——mox 53.1% 偏强，取低攻 1/3 + 飞行，避免进攻性超模）
+  mayfly_wisp: { name: '蝣翼灵', atk: 1, hp: 3, cost: 0, costType: 'gem', gemCost: ['green'], sigils: ['airborne'], bloodValue: 1, color: '#2a8a5a', glyph: '蝣' },
+
+  // [daily 2026-12-03] 貆獠犬（3 费 3/2 回复，血肉阵营中位偏下位——blood 偏强，费3 atk3/hp3-4 取低血 2 + 续航）
+  tan_hound: { name: '貆獠犬', atk: 3, hp: 2, cost: 3, costType: 'blood', sigils: ['regen'], bloodValue: 2, color: '#9a7a5a', glyph: '貆' },
+  // [daily 2026-12-03] 鹬骨僧（2 费 2/2 致死，骸骨阵营廉价处决位——bone 偏弱，费2 atk1-2/hp1-3 取 2/2 + 处决）
+  snipe_monk: { name: '鹬骨僧', atk: 2, hp: 2, cost: 2, costType: 'bone', sigils: ['death_touch'], bloodValue: 1, color: '#9a8a7a', glyph: '鹬' },
+  // [daily 2026-12-03] 蚌壳机（3 费 2/4 厚甲，能量阵营高血低速坦克——energy 中性，低攻高血换站场）
+  clam_mech: { name: '蚌壳机', atk: 2, hp: 4, cost: 3, costType: 'energy', sigils: ['armored'], bloodValue: 1, color: '#4a7a8a', glyph: '蚌' },
+
+  // [daily 2026-12-04] 蛎甲骸（3 费 2/4 厚甲，骸骨阵营防御墙——bone 偏弱，费3 atk1-2/hp2-4 取上限 2/4 + 厚甲）
+  oyster_bone: { name: '蛎甲骸', atk: 2, hp: 4, cost: 3, costType: 'bone', sigils: ['armored'], bloodValue: 1, color: '#8a9a9a', glyph: '蛎' },
+  // [daily 2026-12-04] 蚶刃机（3 费 4/2 尖刺，能量阵营高攻反伤位——energy 中性，高攻低血换反伤）
+  razor_clam: { name: '蚶刃机', atk: 4, hp: 2, cost: 3, costType: 'energy', sigils: ['sharp_quills'], bloodValue: 1, color: '#6a7a9a', glyph: '蚶' },
+  // [daily 2026-12-04] 貜石兽（0 费 单橙石 2/2 回复，魔石阵营橙系续航位——mox 偏强，取中位身材 + 续航，不给进攻印记）
+  jue_beast: { name: '貜石兽', atk: 2, hp: 2, cost: 0, costType: 'gem', gemCost: ['orange'], sigils: ['regen'], bloodValue: 1, color: '#c86a2a', glyph: '貜' },
+
+  // [daily 2026-11-30] 崖骨隼（2 费 2/3 飞行，骸骨阵营中上位空中位——bone 偏弱，费2 atk1-2/hp1-3 取上限 2/3 + 飞行，补站场与压制）
+  cliff_bone_falcon: { name: '崖骨隼', atk: 2, hp: 3, cost: 2, costType: 'bone', sigils: ['airborne'], bloodValue: 1, color: '#9a9a86', glyph: '隼' },
+  // [daily 2026-11-30] 畋猎犬（2 费 2/3 连击，血肉阵营中位偏下位——blood 偏强，取费2 atk2/hp3 下限身材 + 1 印记，不加剧强势）
+  hunt_hound: { name: '畋猎犬', atk: 2, hp: 3, cost: 2, costType: 'blood', sigils: ['double_strike'], bloodValue: 1, color: '#8a5a42', glyph: '畋' },
+  // [daily 2026-11-30] 旗阵长（2 费 2/3 群聚，军威阵营中上位站场位——morale 偏弱，费2 atk1-2/hp1-3 取上限 2/3 + 群聚，补协同）
+  banner_chief: { name: '旗阵长', atk: 2, hp: 3, cost: 2, costType: 'morale', sigils: ['pack'], bloodValue: 1, color: '#a06a3a', glyph: '旗' },
+
 };
 
 // Faction metadata + the card pool the deck builder offers for each faction.
@@ -1223,22 +1258,22 @@ export const FACTIONS = {
   blood: {
     key: 'blood', name: '血肉', res: 'blood', color: '#b5341f',
     desc: '每回合获得 1 点「当回合血肉」（不攒、回合开始重置，可单独召唤 1 费牌）。更高费用的血肉牌需在当回合血肉基础上，额外献祭场上已召唤的单位来支付。0 费牌可直接打出，作为铺场与祭品。',
-    cards: ['squirrel','stoat','raven','mole','beaver','adder','raccoon','opossum','wolf','bullfrog','vulture','cougar','dire_wolf','hound','skunk','great_white','warthog','bear','wolf_cub','field_mouse','toad','shrew','hawk','ferret','viper_king','warg','rat_king','blood_berserker','armored_badger','hedgehog','porcupine','otter','fire_salamander','pangolin','giant_croc','mongoose','kite','pack_leader','blood_boar','blood_bat','bristle_rat','blood_titan','vampire_queen','sanguine_fawn','gore_ox','blood_leech','marrow_fiend','spinemane','blood_vulture','red_fox','blood_owl','wild_lizard','bloodmoon_wolf','tusk_beast','gale_lynx','ironback_boar','civet_dog','muntjac','roe_deer','frenzy_hoof','venom_viper','forest_zhang','blood_jackal','shield_antelope','evade_wolf','blood_swallow','sanguine_ox','plains_antelope','iron_si','mountain_goat','plague_hound','thornback_boar','crimson_mane','sanguine_tiger','quill_boar','blood_thorn_beast','blood_qiu','flame_wolf','spine_ridge_boar','iron_scale_beast','crimson_wing_roc','rend_mane_wolf','blood_rampart_beast','blood_elk','blood_bulwark_beast','blaze_antler','blood_wart_newt','blood_mire_eel','blood_chi'],
+    cards: ['squirrel','stoat','raven','mole','beaver','adder','raccoon','opossum','wolf','bullfrog','vulture','cougar','dire_wolf','hound','skunk','great_white','warthog','bear','wolf_cub','field_mouse','toad','shrew','hawk','ferret','viper_king','warg','rat_king','blood_berserker','armored_badger','hedgehog','porcupine','otter','fire_salamander','pangolin','giant_croc','mongoose','kite','pack_leader','blood_boar','blood_bat','bristle_rat','blood_titan','vampire_queen','sanguine_fawn','gore_ox','blood_leech','marrow_fiend','spinemane','blood_vulture','red_fox','blood_owl','wild_lizard','bloodmoon_wolf','tusk_beast','gale_lynx','ironback_boar','civet_dog','muntjac','roe_deer','frenzy_hoof','venom_viper','forest_zhang','blood_jackal','shield_antelope','evade_wolf','blood_swallow','sanguine_ox','plains_antelope','iron_si','mountain_goat','plague_hound','thornback_boar','crimson_mane','sanguine_tiger','quill_boar','blood_thorn_beast','blood_qiu','flame_wolf','spine_ridge_boar','iron_scale_beast','crimson_wing_roc','rend_mane_wolf','blood_rampart_beast','blood_elk','blood_bulwark_beast','blaze_antler','blood_wart_newt','blood_mire_eel','blood_chi','cliff_antelope','tan_hound','hunt_hound'],
   },
   bone: {
     key: 'bone', name: '骸骨', res: 'bone', color: '#9aa0a8',
     desc: '亡灵墓地大军：你的生物「以任何方式死亡」（交战阵亡 / 0 费易碎生物攻击后碎裂 / 致死等）每只掉落 1 点骸骨，另有极轻的每回合墓地滴流（约 0.75，攒满 1 才 +1，仅防前期断档）。用骸骨召唤亡灵，用 0 费「枯骨幼犬」免费铺场、送死换骸骨。',
-    cards: ['bone_pup','rat','cat','spider','bat','skeleton','corpse','crab','scorpion','zombie','black_widow','turtle','bone_hound','geck','lizard','snail','moth','beetle','bonesnake','bone_warden','grave_moss','tomb_guard','bone_archer','soul_bone','wailing_spirit','ghoul','gravedigger','carrion_beast','dread_knight','crypt_bear','bone_blade','lich_king','bone_dragon','bone_thrush','crypt_horror','osseous_ox','necro_seraph','bone_brood','crypt_weaver','tomb_titan','tomb_candle','bone_spearman','bone_colossus','death_dirge','cracked_skull','grave_wraith','bone_lancer','flying_squirrel','tapir_bone','pixiu_bone','tomb_armor','rot_construct','brittle_lacewing','coffin_rider','stele_ward','venom_gu','thorn_bone_ward','twin_bone_general','shatter_bone_spike','bone_kui','shroud_monk','grave_crow','ossuary_guard','bone_grub','corpse_knight','bone_rong','bone_wing_wasp','rot_vine','twin_jaw_bone','grave_plate_beast','marrow_grub','bone_ridge_guard','bone_bolter','bone_scythe_ward','bone_miasma_monk','tomb_harrier','bone_bramble','tomb_lamp','bone_shield_beetle','grave_snail','bone_cairn','bone_talon_bird','tomb_grub_beetle'],
+    cards: ['bone_pup','rat','cat','spider','bat','skeleton','corpse','crab','scorpion','zombie','black_widow','turtle','bone_hound','geck','lizard','snail','moth','beetle','bonesnake','bone_warden','grave_moss','tomb_guard','bone_archer','soul_bone','wailing_spirit','ghoul','gravedigger','carrion_beast','dread_knight','crypt_bear','bone_blade','lich_king','bone_dragon','bone_thrush','crypt_horror','osseous_ox','necro_seraph','bone_brood','crypt_weaver','tomb_titan','tomb_candle','bone_spearman','bone_colossus','death_dirge','cracked_skull','grave_wraith','bone_lancer','flying_squirrel','tapir_bone','pixiu_bone','tomb_armor','rot_construct','brittle_lacewing','coffin_rider','stele_ward','venom_gu','thorn_bone_ward','twin_bone_general','shatter_bone_spike','bone_kui','shroud_monk','grave_crow','ossuary_guard','bone_grub','corpse_knight','bone_rong','bone_wing_wasp','rot_vine','twin_jaw_bone','grave_plate_beast','marrow_grub','bone_ridge_guard','bone_bolter','bone_scythe_ward','bone_miasma_monk','tomb_harrier','bone_bramble','tomb_lamp','bone_shield_beetle','grave_snail','bone_cairn','bone_talon_bird','tomb_grub_beetle','lean_bone_guard','bone_seer','snipe_monk','oyster_bone','cliff_bone_falcon'],
   },
   energy: {
     key: 'energy', name: '能量', res: 'energy', color: '#3a8ad0',
     desc: '机械军团：能量每回合从 1 点爬升至 6 点封顶、整回满，指挥钢铁与电路组成的战争机器。',
-    cards: ['black_cat','magpie','fennec','peacock','lynx','mantis','falcon','ram','grey_jaguar','eagle','bison','bull','ant','cricket','sparrow','newt','weasel','armor_tank','spike_beetle','repair_mech','venom_bee','gear_hound','echo_droid','arc_drone','swarm_bot','execution_droid','boom_bot','steel_warden','rail_rhino','hammer_mech','siege_mech','omega_core','storm_harrier','volt_hare','coil_serpent','tesla_ram','solar_hawk','grid_sentinel','fusion_ox','pulse_mite','cap_toad','crane_ape','overload_rhino','plasma_whale','tesla_wasp','reactor_slug','volt_sparrow','titan_mech','crystal_drone','blitz_gun','halberd_bot','cell_pig','heavy_crossbow','battleship','torch_bot','saw_mech','charge_mech_frog','armor_core','flee_mech_mouse','spark_hound','venom_needle_bot','bolt_thrower','gyro_guard','bulwark_mech','energy_sentry_bee','energy_bastion','energy_shi','venom_coil_mech','glide_drone','heavy_mantis_mech','ratchet_guard','arc_needle','fuse_mech','coil_hound','armor_beacon','spring_shield_mech','magnet_storm_mech','ram_drone','anvil_mech','capacitor_guard','skimmer_mech','flux_jar','static_weaver'],
+    cards: ['black_cat','magpie','fennec','peacock','lynx','mantis','falcon','ram','grey_jaguar','eagle','bison','bull','ant','cricket','sparrow','newt','weasel','armor_tank','spike_beetle','repair_mech','venom_bee','gear_hound','echo_droid','arc_drone','swarm_bot','execution_droid','boom_bot','steel_warden','rail_rhino','hammer_mech','siege_mech','omega_core','storm_harrier','volt_hare','coil_serpent','tesla_ram','solar_hawk','grid_sentinel','fusion_ox','pulse_mite','cap_toad','crane_ape','overload_rhino','plasma_whale','tesla_wasp','reactor_slug','volt_sparrow','titan_mech','crystal_drone','blitz_gun','halberd_bot','cell_pig','heavy_crossbow','battleship','torch_bot','saw_mech','charge_mech_frog','armor_core','flee_mech_mouse','spark_hound','venom_needle_bot','bolt_thrower','gyro_guard','bulwark_mech','energy_sentry_bee','energy_bastion','energy_shi','venom_coil_mech','glide_drone','heavy_mantis_mech','ratchet_guard','arc_needle','fuse_mech','coil_hound','armor_beacon','spring_shield_mech','magnet_storm_mech','ram_drone','anvil_mech','capacitor_guard','skimmer_mech','flux_jar','static_weaver','arc_glaive','steel_bear_mech','clam_mech','razor_clam'],
   },
   mox: {
     key: 'mox', name: '魔石', res: 'mox', color: '#9a4ad0',
     desc: '魔石体系：上场「魔石生物」(红玉/翡翠/蓝宝) 即可获得对应颜色的魔石。法术卡需要场上存在对应颜色的魔石才能召唤——魔石不消耗，但魔石生物一旦死亡就会失去该魔石。',
-    cards: ['ruby_mox','emerald_mox','sapphire_mox','imp','panther','python','demon','basilisk','chimera','golem','manticore','griffin','phoenix','sprite','wisp','breeze','ember','soul_reaper','frost_assassin','stone_scale','frostling','lava_sentinel','moss_imp','amber_beast','thorn_vine','twin_fiend','crimson_eye','flame_shard','frost_ward','moss_ward','archmage','void_phantom','amber_wisp','jade_spider','cobalt_owl','obsidian_boar','tidal_fiend','ember_hound','prism_golem','flame_lizard','vine_wraith','dusk_idol','astral_elemental','frost_boa','jade_warden','scorch_wisp','mist_sprite','hail_idol','flame_lance','frost_claw','tide_beast','flame_plate_beast','jade_blade_wisp','ocean_ward','ember_asp','flame_tail_wisp','jade_flame_beast','frost_venom_spider','verdant_fang','frost_needle','jade_toad','sapphire_fang','ember_guard','frost_ray','ember_wing_wisp','jade_jaw_beast','blue_plate_wisp','jade_plume_wisp','sapphire_glaze_beast','clay_plate_beast','jade_crag_beast','ember_fern','abyss_cuttle','ruby_leech','sapphire_parrot'],
+    cards: ['ruby_mox','emerald_mox','sapphire_mox','imp','panther','python','demon','basilisk','chimera','golem','manticore','griffin','phoenix','sprite','wisp','breeze','ember','soul_reaper','frost_assassin','stone_scale','frostling','lava_sentinel','moss_imp','amber_beast','thorn_vine','twin_fiend','crimson_eye','flame_shard','frost_ward','moss_ward','archmage','void_phantom','amber_wisp','jade_spider','cobalt_owl','obsidian_boar','tidal_fiend','ember_hound','prism_golem','flame_lizard','vine_wraith','dusk_idol','astral_elemental','frost_boa','jade_warden','scorch_wisp','mist_sprite','hail_idol','flame_lance','frost_claw','tide_beast','flame_plate_beast','jade_blade_wisp','ocean_ward','ember_asp','flame_tail_wisp','jade_flame_beast','frost_venom_spider','verdant_fang','frost_needle','jade_toad','sapphire_fang','ember_guard','frost_ray','ember_wing_wisp','jade_jaw_beast','blue_plate_wisp','jade_plume_wisp','sapphire_glaze_beast','clay_plate_beast','jade_crag_beast','ember_fern','abyss_cuttle','ruby_leech','sapphire_parrot','mayfly_wisp','jue_beast'],
   },
   sand: {
     key: 'sand', name: '时砂', res: 'sand', color: '#e0b03a',
@@ -1251,7 +1286,7 @@ export const FACTIONS = {
   morale: {
     key: 'morale', name: '军威', res: 'morale', color: '#b5651d',
     desc: '军威以「士气」为资源：交战造成伤害（攻击敌方单位、含致死与尖刺反伤）给全额士气（1 伤=1 士气，受单回合获取上限）；攻击天平（直击空列/飞行越界）给折减系数 0.22 的士气（分数累积）。士气跨回合累计、存量封顶 10、单回合获取封顶 4、开局 0、无无偿发放。初版天平满额导致 88% 失衡（攻击取胜动作既推胜利又滚经济双重碾压），改折减后才平衡。士气卡消耗士气召唤——单位身材压到廉价端，靠「打敌方单位即回本」的正反馈滚雪球。',
-    cards: ['war_drummer','war_piper','outrider','scout_raven','spearman','warhound','pikeman','drummer_chief','shield_guard','standard_bearer','archer','knight_errant','berserker','champion','lancer','general','war_elephant','shock_trooper','shield_wall','avatar_of_war','banner_guard','horn_blower','shield_maiden','vanguard','war_chariot','veteran_sergeant','cookfire_soldier','banner_pikeman','ladderman','goldrum_marshal','death_scout','flag_warden','iron_warden','sharp_lancer','medic_soldier','flying_spear','buckler_soldier','poison_banner','war_pigeon','caltrop','tower_shield','halberdier','border_sentry','armored_bearer','spear_column','phalanx_captain','banner_lord','banner_bearer'],
+    cards: ['war_drummer','war_piper','outrider','scout_raven','spearman','warhound','pikeman','drummer_chief','shield_guard','standard_bearer','archer','knight_errant','berserker','champion','lancer','general','war_elephant','shock_trooper','shield_wall','avatar_of_war','banner_guard','horn_blower','shield_maiden','vanguard','war_chariot','veteran_sergeant','cookfire_soldier','banner_pikeman','ladderman','goldrum_marshal','death_scout','flag_warden','iron_warden','sharp_lancer','medic_soldier','flying_spear','buckler_soldier','poison_banner','war_pigeon','caltrop','tower_shield','halberdier','border_sentry','armored_bearer','spear_column','phalanx_captain','banner_lord','banner_bearer','banner_chief'],
   },
   f7: {
     key: 'f7', name: '阵营七', res: 'tbd', color: '#8a7c94',
@@ -1905,6 +1940,10 @@ export const CHANGELOG = [
       '2026-11-27 每日新增（补跑）：泥鳝 / 骨冢 / 蓄流罐',
       '2026-11-28 每日新增（补跑）：骨爪鸮 / 静电网蛛 / 赤晶蛭',
       '2026-11-29 每日新增：血螭 / 冢蠹 / 蓝鹦',
+      '2026-12-01 每日新增（补跑）：崖羚 / 瘠骨卫 / 弧戈机',
+      '2026-12-02 每日新增（补跑）：卜骨师 / 钢罴机 / 蝣翼灵',
+      '2026-12-03 每日新增（补跑）：貆獠犬 / 鹬骨僧 / 蚌壳机',
+      '2026-12-04 每日新增：蛎甲骸 / 蚶刃机 / 貜石兽',
     ],
   },
   {
