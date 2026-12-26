@@ -7,10 +7,14 @@ import { playSfx } from './audio.js';
 import { getBinds, fmtBind } from './keybinds.js';
 
 // Render a card's illustration. Accepts an instance (has .cardId) or a raw id.
+function cardFaction(card) {
+  const t = card && card.costType;
+  return t === 'gem' || t === 'mox' ? 'gem' : (t || 'blood');
+}
 function portraitHTML(cardOrId, glyph) {
   const card = typeof cardOrId === 'string' ? { ...CARDS[cardOrId], cardId: cardOrId } : cardOrId;
   const g = glyph != null ? glyph : (card && card.glyph) || '';
-  return `<div class="portrait">${cardArt(card)}<span class="glyph-badge">${g}</span></div>`;
+  return `<div class="portrait" data-faction="${cardFaction(card)}">${cardArt(card)}<span class="glyph-badge">${g}</span></div>`;
 }
 
 function el(id) { return document.getElementById(id); }
@@ -351,7 +355,7 @@ function cardHTML(card, opts = {}) {
     : card.atk;
   const ds = opts.dataAttr || '';
   return `
-    <div class="${cls.join(' ')}" data-rarity="${rk}" data-cardiid="${card.iid}" ${ds}>
+    <div class="${cls.join(' ')}" data-faction="${cardFaction(card)}" data-rarity="${rk}" data-cardiid="${card.iid}" ${ds}>
       ${opts.kbIndex != null ? `<span class="kb-idx">${opts.kbIndex}</span>` : ''}
       ${costBadgeHTML(card)}
       ${portraitHTML(card)}
@@ -731,7 +735,7 @@ export function renderDeckBuilder(ctx) {
     const sig = (c.sigils || []).map((s) => `<span class="sig" title="${SIGILS[s] ? SIGILS[s].desc : ''}">${SIGILS[s] ? SIGILS[s].name : s}</span>`).join(' ');
     const focusCls = (idx === focusIdx) ? ' kb-focus' : '';
     return `
-      <div class="bcard rar-${rk}${focusCls}" data-rarity="${rk}" data-bidx="${idx}">
+      <div class="bcard rar-${rk}${focusCls}" data-faction="${cardFaction(c)}" data-rarity="${rk}" data-bidx="${idx}">
         ${portraitHTML(id)}
         <div class="cname">${c.name}</div>
         ${miniCostHTML(c)}
@@ -774,7 +778,7 @@ export function renderCollection(ctx) {
     const locked = !unlocked.has(id);
     const sig = (c.sigils || []).map((s) => `<span class="sig" title="${SIGILS[s] ? SIGILS[s].desc : ''}">${SIGILS[s] ? SIGILS[s].name : s}</span>`).join(' ');
     return `
-      <div class="bcard coll rar-${rk} ${locked ? 'locked' : ''}" data-rarity="${rk}">
+      <div class="bcard coll rar-${rk} ${locked ? 'locked' : ''}" data-faction="${cardFaction(c)}" data-rarity="${rk}">
         <div class="rar-tag" style="--rc:${RARITY[rk].color}">${RARITY[rk].name}</div>
         ${locked ? '<div class="lock">🔒</div>' : ''}
         ${portraitHTML(id)}
@@ -845,7 +849,7 @@ function renderShopDirect(profile) {
     const canBuy = !isOwned && (profile.gems || 0) >= price;
     const sig = (c.sigils || []).map((s) => `<span class="sig" title="${SIGILS[s] ? SIGILS[s].desc : ''}">${SIGILS[s] ? SIGILS[s].name : s}</span>`).join(' ');
     return `
-      <div class="bcard coll rar-${rk} ${isOwned ? 'owned' : ''}" data-rarity="${rk}">
+      <div class="bcard coll rar-${rk} ${isOwned ? 'owned' : ''}" data-faction="${cardFaction(c)}" data-rarity="${rk}">
         <div class="rar-tag" style="--rc:${RARITY[rk].color}">${RARITY[rk].name}</div>
         ${isOwned ? '<div class="lock owned-mark">✓</div>' : ''}
         ${portraitHTML(id)}
@@ -903,7 +907,7 @@ export function playPackOpen(result, onDone) {
     res.className = `pack-result reveal rar-${rk} ${isGem ? 'gem-reveal' : ''}`;
     res.innerHTML = `
       <div class="reveal-rarity" style="color:${RARITY[rk].color}">${isGem ? '💎 ' : ''}${RARITY[rk].name}${result.dup ? ' · 重复' : ' · 新卡!'}</div>
-      <div class="bcard big rar-${rk}" data-rarity="${rk}">
+      <div class="bcard big rar-${rk}" data-faction="${cardFaction(c)}" data-rarity="${rk}">
         ${portraitHTML(result.id)}
         <div class="cname">${c.name}</div>
         ${miniCostHTML(c)}

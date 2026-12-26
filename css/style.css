@@ -1218,5 +1218,34 @@ html, body {
 }
 .kb-hint b { color: var(--gold); font-weight: 700; }
 
+/* ================= 卡牌外观 v3：六阵营专属识别 ================= */
+/* 每个阵营一套「立绘内环色 / 卡名色 / 费用徽章色」，卡组与收藏一下就能分辨；
+   不覆盖稀有度边框（传说金边 / 神话红边仍由 .rar-* 负责）。 */
+.card[data-faction="blood"],  .bcard[data-faction="blood"]  { --fc: #e0563c; --fc-name: #ff9a86; }
+.card[data-faction="bone"],   .bcard[data-faction="bone"]   { --fc: #a9b3bd; --fc-name: #d6dde4; }
+.card[data-faction="energy"], .bcard[data-faction="energy"] { --fc: #4aa8e8; --fc-name: #8fc9ff; }
+.card[data-faction="gem"],    .bcard[data-faction="gem"]    { --fc: #b06ae0; --fc-name: #d2a6ff; }
+.card[data-faction="sand"],   .bcard[data-faction="sand"]   { --fc: #e8bd4e; --fc-name: #ffe08a; }
+.card[data-faction="morale"], .bcard[data-faction="morale"] { --fc: #d07a2c; --fc-name: #ffb066; }
+
+/* 立绘内环：阵营色细框 + 暗角，让缩略图也有阵营辨识度 */
+.card[data-faction] .portrait, .bcard[data-faction] .portrait {
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.6), inset 0 0 0 3px var(--fc), inset 0 2px 10px rgba(0,0,0,.5);
+}
+/* 卡名：取阵营浅色，卡组列表里成排出现时阵营色带一眼可读 */
+.card[data-faction] .cname, .bcard[data-faction] .cname { color: var(--fc-name, var(--gold)); }
+
+/* 费用徽章补齐：军威（战气）与时砂（砂）此前缺少专属配色 */
+.card .cost.morale { background: radial-gradient(circle at 35% 30%, #f0a050, #b5651d); color: #231000; }
+.bcard .bcost.sand { background: #c9a23a; color: #241a00; }
+.bcard .bcost.morale { background: #b5651d; color: #fff; }
+
+/* 立绘下沿的阵营细条：在 .portrait 底边压一条 2px 阵营色，强化卡组气质 */
+.card[data-faction] .portrait::before, .bcard[data-faction] .portrait::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--fc), transparent);
+  opacity: .85; z-index: 2; pointer-events: none;
+}
+
 /* 注：手牌入场动画改由 ui.js 对"新抽到的牌"单独加 .appear class 触发，
    此处不再写全局 .hand .card 规则，避免每次重建手牌重弹入场。 */
