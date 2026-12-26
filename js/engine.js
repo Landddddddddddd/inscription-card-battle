@@ -2,7 +2,7 @@
 // Imported by BOTH the Node server (for LAN) and the browser (for single-player / tutorial).
 // Pure logic only — no DOM, no network. Mutates the `state` object passed in.
 
-import { CONFIG, CARDS, DECKS, GEMS, normalizeRules } from './constants.js';
+import { CONFIG, CARDS, DECKS, GEMS, normalizeRules, VANILLA_STATS } from './constants.js';
 
 // Per-game rule accessors (fall back to CONFIG for legacy states without rules).
 const lanesOf = (state) => (state.rules && state.rules.lanes) || CONFIG.LANES;
@@ -13,21 +13,27 @@ let _uid = 0;
 const uid = () => 'c' + (++_uid);
 export const other = (p) => (p === 'A' ? 'B' : 'A');
 
-export function instantiate(cardId) {
+// `vanilla=true` 时套用 VANILLA_STATS 覆盖（只改 atk/hp 及有直接对应实现的印记；
+// 费用、costType、bloodValue 等一律沿用本作）。默认 false，主模式零影响。
+export function instantiate(cardId, vanilla = false) {
   const d = CARDS[cardId];
   if (!d) throw new Error('unknown card ' + cardId);
+  const v = vanilla ? VANILLA_STATS[cardId] : null;
+  const atk = v ? v.atk : d.atk;
+  const hp = v ? v.hp : d.hp;
+  const sigils = v && v.sigils ? v.sigils.slice() : d.sigils.slice();
   return {
     iid: uid(),
     cardId,
     name: d.name,
-    atk: d.atk,
-    hp: d.hp,
-    maxHp: d.hp,
+    atk,
+    hp,
+    maxHp: hp,
     cost: d.cost,
     costType: d.costType,
     gemCost: (d.gemCost || []).slice(),
     mox: d.mox ?? null,
-    sigils: d.sigils.slice(),
+    sigils,
     bloodValue: d.bloodValue ?? 1,
     color: d.color,
     glyph: d.glyph,
@@ -35,6 +41,9 @@ export function instantiate(cardId) {
     undyingUsed: false,
   };
 }
+
+// 所有 state 可达的实例化路径统一走这里，避免漏传 vanillaStats。
+const inst = (state, cardId) => instantiate(cardId, !!(state.rules && state.rules.vanillaStats));
 
 function shuffle(a) {
   for (let i = a.length - 1; i > 0; i--) {
@@ -108,7 +117,7 @@ function drawCard(state, p) {
   const pl = state.players[p];
   if (pl.hand.length >= CONFIG.HAND_LIMIT) return false;
   if (pl.deck.length === 0) return false;   // 牌库已空 → 不再摸牌（无循环、无疲劳 buff/debuff）
-  pl.hand.push(instantiate(pl.deck.pop()));
+  pl.hand.push(inst(state, pl.deck.pop()));
   return true;
 }
 
@@ -123,7 +132,7 @@ function ensureMoxGemInHand(state, p) {
   const moxId = pl.deck.splice(di, 1)[0];
   const hi = pl.hand.findIndex((c) => !c.mox);
   if (hi >= 0) pl.deck.push(pl.hand.splice(hi, 1)[0].cardId);
-  pl.hand.push(instantiate(moxId));
+  pl.hand.push(inst(state, moxId));
 }
 
 // 时砂：保证开局手牌里有一张「新手牌」(sand_apprentice，0 费时砂生物)，
@@ -140,7 +149,7 @@ function ensureSandStarterInHand(state, p) {
     const hi = pl.hand.findIndex((c) => c.cardId !== SAND_STARTER);
     if (hi >= 0) pl.deck.push(pl.hand.splice(hi, 1)[0].cardId); // 手牌满则挤掉一张非新手牌回牌库
   }
-  pl.hand.push(instantiate(id));
+  pl.hand.push(inst(state, id));
 }
 
 // 军威：保证开局手牌里有一张「战鼓手」(war_drummer，0 费军威生物)。
@@ -157,7 +166,7 @@ function ensureMoraleStarterInHand(state, p) {
     const hi = pl.hand.findIndex((c) => c.cardId !== MORALE_STARTER);
     if (hi >= 0) pl.deck.push(pl.hand.splice(hi, 1)[0].cardId);
   }
-  pl.hand.push(instantiate(id));
+  pl.hand.push(inst(state, id));
 }
 
 // Guarantee the opening hand contains 0-cost cards making up (about) HALF of it,
@@ -176,7 +185,7 @@ export function ensureZeroCostRatioInHand(state, p, ratio = 0.5) {
     const hi = pl.hand.findIndex((c) => c.cost > 0);    // a non-zero card to swap out
     if (hi < 0) { pl.deck.push(zeroId); break; }        // hand already all 0-cost
     pl.deck.push(pl.hand.splice(hi, 1)[0].cardId);
-    pl.hand.push(instantiate(zeroId));
+    pl.hand.push(inst(state, zeroId));
     have++;
   }
 }
@@ -430,7 +439,7 @@ function processDeaths(state) {
           state.log.push(`${c.name} 不死，返回手牌`);
         } else {
           if (c.sigils.includes('loose_tail') && pl.hand.length < CONFIG.HAND_LIMIT) {
-            pl.hand.push(instantiate('squirrel'));
+            pl.hand.push(inst(state, 'squirrel'));
             state.log.push(`${c.name} 断尾，获得一只松鼠`);
           }
           pl.discard.push(c.cardId);

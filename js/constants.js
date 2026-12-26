@@ -77,6 +77,31 @@ export const CONFIG = {
 };
 
 // ============================================================================
+// VANILLA STATS MODE (还原原版《Inscryption》数值 · 近似覆盖)
+// 仅对有确凿原版数值出处、且本作明确同名/同型致敬的卡覆盖 atk/hp；
+// 印记仅在本作存在与原版直接对应的实现时才覆盖（death_touch ↔ Touch of Death、
+// double_strike ↔ Double Strike）。费用、costType、bloodValue(献祭1单位=2血)、
+// 六阵营召唤机制一律沿用本作，故为「近似覆盖」而非完整 Act 1 复刻。
+// 数值来源：Inscryption Act 1 卡表（灰机wiki Data:Card data.tabx / Fextralife /
+// FictionUnits 卡费对照表）；dire_wolf、raccoon 出自 Kaycee's Mod。
+// 只在 rules.vanillaStats=true 时由 engine.instantiate 应用，默认路径零影响。
+// ============================================================================
+export const VANILLA_STATS = {
+  squirrel:  { atk: 0, hp: 1 },                             // 松鼠 0/1（本作已一致）
+  stoat:     { atk: 1, hp: 3 },                             // 白鼬 1/3（本作 2/1）
+  adder:     { atk: 1, hp: 1, sigils: ['death_touch'] },    // 蝰蛇 1/1 死神之触（本作 1/2 毒触）
+  wolf:      { atk: 3, hp: 2 },                             // 狼 3/2（本作 2/2）
+  bullfrog:  { atk: 1, hp: 2 },                             // 牛蛙 1/2（本作 3/2；原版「挡飞行」本作无对应印记）
+  vulture:   { atk: 3, hp: 3 },                             // 秃鹫 3/3 空袭（本作 3/1）
+  bear:      { atk: 4, hp: 6 },                             // 灰熊 4/6（本作 4/3）
+  dire_wolf: { atk: 2, hp: 5, sigils: ['double_strike'] },  // 恐狼 2/5 双击（Kaycee's；本作 3/2 头狼）
+  raccoon:   { atk: 1, hp: 1 },                             // 浣熊 1/1（Kaycee's；本作 2/1 断尾）
+};
+export const VANILLA_STATS_DESC =
+  '致敬原版《Inscryption》的 9 张卡（松鼠/白鼬/蝰蛇/狼/牛蛙/秃鹫/熊/恐狼/浣熊）攻、血、对应印记对齐原版；' +
+  '费用与本作六阵营召唤机制保持不变（献祭 1 单位 = 2 血），故为数值近似覆盖，非完整复刻。';
+
+// ============================================================================
 // CUSTOM MATCH RULES (自定义房间规则)
 // A per-game "rules" object travels inside the game state, so both LAN peers
 // and the renderer always agree on lanes / win target / draw count / deck scope.
@@ -86,6 +111,7 @@ export const RULE_OPTIONS = {
   winMode:     ['difference', 'absolute'],// 胜利方式：分数差 / 累计分数
   drawPerTurn: [1, 2, 3],                  // cards drawn at the start of each turn
   deckScope:   ['all', 'blood', 'bone', 'energy', 'mox', 'sand', 'morale'], // deck restriction
+  vanillaStats: [false, true],            // 数值体系：本作平衡数值 / 原版 Inscryption 数值近似覆盖
 };
 // 胜利目标可自定义的上限（防止异常数值）。
 export const WIN_SCALE_CAP = 200;
@@ -95,7 +121,7 @@ export function winScaleOptions(mode) {
     ? [10, 15, 20, 30, 40, 50, 75, 100]
     : [3, 4, 5, 6, 8, 10, 12];
 }
-export const DEFAULT_RULES = { lanes: 4, winMode: 'difference', winScale: 5, drawPerTurn: 1, deckScope: 'all' };
+export const DEFAULT_RULES = { lanes: 4, winMode: 'difference', winScale: 5, drawPerTurn: 1, deckScope: 'all', vanillaStats: false };
 
 // 胜利方式的默认目标分（可在规则面板自定义）。
 export function defaultWinScaleFor(mode) { return mode === 'absolute' ? 10 : 5; }
@@ -164,6 +190,7 @@ export function normalizeRules(r) {
     winScale,
     drawPerTurn: pick('drawPerTurn', DEFAULT_RULES.drawPerTurn),
     deckScope: RULE_OPTIONS.deckScope.includes(src.deckScope) ? src.deckScope : DEFAULT_RULES.deckScope,
+    vanillaStats: src.vanillaStats === true || src.vanillaStats === 'true' || src.vanillaStats === 1,
   };
 }
 
@@ -197,6 +224,7 @@ export function rulesSummary(r) {
   const rules = normalizeRules(r);
   const parts = [`场地${rules.lanes}列`, `胜利·${winModeName(rules.winMode)}${rules.winScale}分`, `抽${rules.drawPerTurn}张/轮`];
   if (rules.deckScope !== 'all') parts.push(SCOPE_NAMES[rules.deckScope]);
+  if (rules.vanillaStats) parts.push('原版数值');
   return parts.join(' · ');
 }
 
@@ -1567,6 +1595,18 @@ export const GEM_EXCHANGE = {
 // ===================== 更新日志（产品内可见，最新在前）=====================
 // 每日新增卡牌自动化会在头部追加当日条目；手动重大改动也写在这里。
 export const CHANGELOG = [
+  {
+    version: 'v0.7.18',
+    date: '2026-12-26',
+    title: '新增「原版数值模式」：致敬《Inscryption》的 9 张卡数值近似覆盖',
+    items: [
+      '动机：本作为六阵营平衡对早期致敬卡的攻/血/印记做了系统性调整（如白鼬 1/3→2/1、狼 3/2→2/2、熊 4/6→4/3、秃鹫 8骨3/3→2血3/1、蝰蛇 死神之触→毒触），已偏离《Inscryption》原版数值。为保留已调好的六阵营平衡，新增独立可切换模式而非原地改卡池。',
+      '范围（用户拍板「数值近似覆盖」）：保留六阵营与全部 486 张卡池，只对 9 张有确凿原版数值出处的致敬卡覆盖 atk/hp 及有直接对应实现的印记——松鼠 0/1、白鼬 1→1/3、蝰蛇 1/1+致死、狼 3/2、牛蛙 1/2、秃鹫 3/3、灰熊 4/6、恐狼 2/5+双击、浣熊 1/1（后两张出自 Kaycee\'s Mod）。牛蛙原版「挡飞行」、浣熊原版「拾荒者」本作无对应印记，仅对齐数值。',
+      '边界：费用、costType、bloodValue（献祭 1 单位 = 2 血）、六阵营召唤机制与经济滴流一律沿用本作，故为「近似覆盖」而非完整 Act 1 复刻；完整复刻需独立卡池与献祭值=1 体系，留作后续方向。',
+      '实现：constants.js 新增 VANILLA_STATS / VANILLA_STATS_DESC 与 rules.vanillaStats 布尔开关（默认 false）；engine.js 的 instantiate(cardId, vanilla) 按标志覆盖，6 条实例化路径（抽牌/起手 0 费保障/魔石·时砂·军威启动牌/断尾送松鼠）统一走 inst(state, cardId)；主菜单加「📜 原版数值模式」快捷入口，规则面板加「📜 数值体系」切换行，玩法说明与对局模式标签同步显示。开关随 state.rules 自动同步到 AI 与联机双方。',
+      '验证：486 张卡默认路径数值/印记 100% 与 CARDS 一致（零影响）；9 张覆盖卡费用与献祭值不变、其余 477 张零影响；40 局 createGame 共 324 次覆盖卡实例全部为原版数值；平衡回归 balance_sim 500 normal spread 7.8pt（PASS），33 个 JS 文件模块导入零缺失。',
+    ],
+  },
   {
     version: 'v0.7.17',
     date: '2026-11-28',

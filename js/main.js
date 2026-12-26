@@ -1,6 +1,6 @@
 // App controller: login, screen routing, single/AI, LAN, ONLINE(P2P), tutorial, collection, gacha.
 import { createGame, playCard, endTurn, applyAction, instantiate } from './engine.js';
-import { DECKS, CONFIG, FACTIONS, defaultDeck, DEFAULT_RULES, normalizeRules, SCOPE_NAMES, CARDS, defaultWinScaleFor, winModeName, winModeDesc, winScaleOptions, WIN_SCALE_CAP, isCostedCard, RECHARGE_PACKAGES, GEM_EXCHANGE, RANK, rankLabel, isTopRank } from './constants.js';
+import { DECKS, CONFIG, FACTIONS, defaultDeck, DEFAULT_RULES, normalizeRules, SCOPE_NAMES, CARDS, defaultWinScaleFor, winModeName, winModeDesc, winScaleOptions, WIN_SCALE_CAP, isCostedCard, RECHARGE_PACKAGES, GEM_EXCHANGE, RANK, rankLabel, isTopRank, VANILLA_STATS_DESC } from './constants.js';
 import { aiTurnPlan } from './ai.js';
 import * as UI from './ui.js';
 import { canPlayCard, renderTutSetup, TUT_MODULES, renderHowTo, changelogHTML } from './ui.js';
@@ -58,7 +58,7 @@ function maxCopies(id) {
 }
 
 function modeLabel() {
-  return {
+  const base = {
     single: '单机模式 · 对战 AI', tutorial: '新手教程',
     host: '本地联机 · 房主', join: '本地联机 · 挑战者',
     onlineHost: '线上联机 · 房主', onlineJoin: '线上联机 · 挑战者',
@@ -66,6 +66,7 @@ function modeLabel() {
     hotseat: '本地双人 · 同屏',
     ranked: '排位赛 · 同屏对战',
   }[App.mode] || '';
+  return (App.state && App.state.rules && App.state.rules.vanillaStats) ? base + ' · 原版数值' : base;
 }
 
 function render() {
@@ -458,7 +459,9 @@ function modesIntro() {
     + '· 两种胜利条件（可在建房/单机的规则面板自选）：\n'
     + `  ▸ 分数差：比拼双方分数差，先拉开到目标分（默认 ${defaultWinScaleFor('difference')} 分）者胜，拉锯更激烈。\n`
     + `  ▸ 累计分数：各自累计未阻挡攻击分数，先达到目标分（默认 ${defaultWinScaleFor('absolute')} 分）者胜。\n`
-    + '· 先手方开局天平 −1 作为平衡修正。';
+    + '· 先手方开局天平 −1 作为平衡修正。\n'
+    + '· 原版数值模式（菜单快捷入口 / 规则面板「数值体系」）：\n'
+    + `  ▸ ${VANILLA_STATS_DESC}`;
 }
 
 // Build the tutorial step list from the player's chosen modules, in a sensible
@@ -1141,6 +1144,7 @@ $('menu').addEventListener('click', (e) => {
   if (a === 'layout') { cycleLayout(); return; }
   playSfx('click');
   if (a === 'single') openBuilder('single');
+  else if (a === 'vanilla') { App.rules = normalizeRules({ ...App.rules, vanillaStats: true }); openBuilder('single'); }
   else if (a === 'ranked') openRanked();
   else if (a === 'tutorial') openTutorial();
   else if (a === 'howto') openHowTo();
@@ -1229,6 +1233,8 @@ $('deckBuilder').addEventListener('click', (e) => {
     } else if (key === 'deckScope') {
       App.rules = normalizeRules({ ...App.rules, [key]: raw });
       if (raw !== 'all') builderSetFaction(raw);
+    } else if (key === 'vanillaStats') {
+      App.rules = normalizeRules({ ...App.rules, vanillaStats: raw === 'true' });
     } else {
       App.rules = normalizeRules({ ...App.rules, [key]: Number(raw) });
     }

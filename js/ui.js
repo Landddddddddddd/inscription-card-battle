@@ -1,6 +1,6 @@
 // Pure rendering + visual effects. Reads `ctx` and paints the DOM.
 // Interaction is handled by main.js via event delegation on data-* attributes.
-import { CONFIG, SIGILS, CARDS, FACTIONS, GEMS, RARITY, RARITY_ORDER, rarityOf, allCardIds, PACK, GEM_PACK, CARD_SHOP_PRICES, RECHARGE_PACKAGES, GEM_EXCHANGE, RULE_OPTIONS, SCOPE_NAMES, normalizeRules, rulesSummary, winModeName, winModeDesc, winScaleOptions, WIN_SCALE_CAP, isCostedCard, CHANGELOG, RANK, rankLabel, rankColor, isTopRank } from './constants.js';
+import { CONFIG, SIGILS, CARDS, FACTIONS, GEMS, RARITY, RARITY_ORDER, rarityOf, allCardIds, PACK, GEM_PACK, CARD_SHOP_PRICES, RECHARGE_PACKAGES, GEM_EXCHANGE, RULE_OPTIONS, SCOPE_NAMES, normalizeRules, rulesSummary, winModeName, winModeDesc, winScaleOptions, WIN_SCALE_CAP, isCostedCard, CHANGELOG, RANK, rankLabel, rankColor, isTopRank, VANILLA_STATS_DESC } from './constants.js';
 import { getAttack, availableGems } from './engine.js';
 import { cardArt } from './art.js';
 import { playSfx } from './audio.js';
@@ -926,12 +926,13 @@ export function playPackOpen(result, onDone) {
 // ============================================================================
 // CUSTOM RULES PANEL (shown in the deck builder for single / host modes)
 // ============================================================================
-const RULE_LABELS = { winMode: '🎯 胜利方式', winScale: '🏁 胜利目标', lanes: '🃞 场地大小', drawPerTurn: '🂠 抽卡数/轮', deckScope: '🗃 卡组限定' };
+const RULE_LABELS = { winMode: '🎯 胜利方式', winScale: '🏁 胜利目标', lanes: '🃞 场地大小', drawPerTurn: '🂠 抽卡数/轮', deckScope: '🗃 卡组限定', vanillaStats: '📜 数值体系' };
 function ruleOptionLabel(key, v) {
   if (key === 'winMode') return v === 'absolute' ? '累计分数' : '分数差';
   if (key === 'lanes') return `${v} 列`;
   if (key === 'winScale') return `${v} 分`;
   if (key === 'drawPerTurn') return `${v} 张`;
+  if (key === 'vanillaStats') return v ? '原版数值' : '本作数值';
   return SCOPE_NAMES[v] || v;
 }
 
@@ -959,6 +960,7 @@ export function renderRulesPanel(rules) {
       let note = '';
       if (key === 'winMode') note = `<div class="rule-desc">${winModeDesc(r.winMode)}</div>`;
       else if (key === 'winScale') note = `<div class="rule-desc">${r.winMode === 'absolute' ? `累计分数模式下目标可自定义到很高（最高 ${WIN_SCALE_CAP} 分）。` : '分数差模式的合理区间较小，预设已覆盖常用值。'}</div>`;
+      else if (key === 'vanillaStats' && r.vanillaStats) note = `<div class="rule-desc">${VANILLA_STATS_DESC}</div>`;
       return `<div class="rule-row"><span class="rule-name">${RULE_LABELS[key]}</span><span class="rule-opts">${opts}</span></div>${note}`;
     }).join('') +
     `<div class="rules-note">当前：${rulesSummary(r)}</div>`;
